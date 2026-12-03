@@ -30,7 +30,32 @@ def mark_absence(subjects):
     print("Marking Absence")
 
 def view_attendance(subjects):
-    print("Viewing Attendance")
+    
+    if not subjects:
+        print("No Subjects Have Been Added Yet")
+        return
+
+    print("=" * 25 + " ATTENDANCE RECORDS " + "=" * 25)
+    print(f"{'Subject':<25}{'Allowed':>10}{'Taken':>10}{'Remaining':>12}{'Status':>12}")
+    print("-" * 69)
+
+    for name, details in subjects.items():
+        max_leaves = details["max_leaves"]
+        leaves_taken = details["leaves_taken"]
+        leaves_remaining = max_leaves - leaves_taken
+
+        if leaves_remaining >= 3:
+            status = "Safe"
+        elif leaves_remaining > 0:
+            status = "Warning"
+        elif leaves_remaining == 0:
+            status = "At Limit"
+        else:
+            status = "Exceeded"
+        
+        print(f"{name:<25}{max_leaves:>10}{leaves_taken:>10}{leaves_remaining:>12}{status:>12}")
+    
+    print("-" * 69)
 
 def undo_absence(subjects):
     print("Undo Absence")
