@@ -213,4 +213,26 @@ def edit_subject(subjects):
             print("Enter a valid number from 1 to 4")
 
 def delete_subject(subjects):
-    print("Deleting Subject")
+
+    if not subjects:
+        print("No subjects have been added")
+        return
+
+    del_subject_name = input("Enter subject to be deleted: ").strip()
+
+    if del_subject_name not in subjects:
+        print("The entered subject does not exist")
+        return
+
+    while True:
+        confirmation = input(f"Are you sure you want to delete the subject {del_subject_name} (y/n): ").strip().lower()
+
+        if confirmation == 'y':
+            del subjects[del_subject_name]
+            print("The subject has been deleted")
+            break
+        elif confirmation == 'n':
+            print("Deletion cancelled")
+            break
+        else:
+            print("Answer in y/n")
