@@ -27,7 +27,27 @@ def add_subject(subjects):
     print("Subject was Successfully Created") 
 
 def mark_absence(subjects):
-    print("Marking Absence")
+    
+    if not subjects:
+        print("No subjects have been added")
+        return
+
+    subject_name = input("Enter Subject Name: ").strip()
+
+    if subject_name not in subjects:
+        print("Entered subject does not exist")
+        return
+
+    subjects[subject_name]["leaves_taken"] += 1
+
+    leaves_remaining = subjects[subject_name]["max_leaves"] - subjects[subject_name]["leaves_taken"]
+
+    if leaves_remaining > 0:
+        print(f"You can take {leaves_remaining} more leaves in this subject")
+    elif leaves_remaining == 0:
+        print("You have reached the maximum number of leaves")
+    else:
+        print(f"You have exceeded the leave limit by {abs(leaves_remaining)}")
 
 def view_attendance(subjects):
     
