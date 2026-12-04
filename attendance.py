@@ -1,6 +1,6 @@
 def add_subject(subjects):
     
-    subject_name = input("Enter Subject Name: ").strip()
+    subject_name = input("Enter Subject Name: ").strip().upper()
 
     if not subject_name:
         print("Subject name cannot be empty")
@@ -32,7 +32,7 @@ def mark_absence(subjects):
         print("No subjects have been added")
         return
 
-    subject_name = input("Enter Subject Name: ").strip()
+    subject_name = input("Enter Subject Name: ").strip().upper()
 
     if subject_name not in subjects:
         print("Entered subject does not exist")
@@ -83,7 +83,7 @@ def undo_absence(subjects):
         print("No subjects have been added")
         return
 
-    subject_name = input("Enter subject name: ").strip()
+    subject_name = input("Enter subject name: ").strip().upper()
 
     if subject_name not in subjects:
             print("Entered subject does not exist")
@@ -112,7 +112,7 @@ def edit_subject(subjects):
         print("No subjects have been added")
         return
 
-    subject_name = input("Enter subject name to which changes has to be made: ").strip()
+    subject_name = input("Enter subject name to which changes has to be made: ").strip().upper()
 
     if subject_name not in subjects:
         print("Entered subject does not exist")
@@ -136,7 +136,7 @@ def edit_subject(subjects):
 
             while True:
                 
-                new_subject_name = input("Enter the new subject name: ").strip()
+                new_subject_name = input("Enter the new subject name: ").strip().upper()
 
                 if not new_subject_name:
                     print("Subject name cannot be empty")
@@ -218,7 +218,7 @@ def delete_subject(subjects):
         print("No subjects have been added")
         return
 
-    del_subject_name = input("Enter subject to be deleted: ").strip()
+    del_subject_name = input("Enter subject to be deleted: ").strip().upper()
 
     if del_subject_name not in subjects:
         print("The entered subject does not exist")
