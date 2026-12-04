@@ -78,7 +78,33 @@ def view_attendance(subjects):
     print("-" * 69)
 
 def undo_absence(subjects):
-    print("Undo Absence")
+    
+    if not subjects:
+        print("No subjects have been added")
+        return
+
+    subject_name = input("Enter subject name: ").strip()
+
+    if subject_name not in subjects:
+            print("Entered subject does not exist")
+            return
+
+    if subjects[subject_name]["leaves_taken"] > 0:
+        subjects[subject_name]["leaves_taken"] -= 1
+    else:
+        print("You have no absences recorded in this subject")
+        return
+
+    leaves_remaining = subjects[subject_name]["max_leaves"] - subjects[subject_name]["leaves_taken"]
+    
+    print("Absence successfully undone")
+
+    if leaves_remaining > 0:
+        print(f"You can take {leaves_remaining} more leaves in this subject")
+    elif leaves_remaining == 0:
+        print("You have reached the maximum number of leaves")
+    else:
+        print(f"You have exceeded the leave limit by {abs(leaves_remaining)}")
 
 def edit_subject(subjects):
     print("Editing Subject")
